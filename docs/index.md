@@ -1,6 +1,6 @@
 # 游戏版本库
 
-开源发行版仅包含星露谷物语、泰拉瑞亚与铁锈战争；Minecraft 数据和私有部署源码不在本仓库中。
+汇总三个游戏的数据、版本记录、来源和入口；构建所需文件都随仓库提供。
 
 <div class="ore-catalog" data-ore-catalog data-catalog-view="cards">
 <div class="ore-catalog-toolbar" data-catalog-toolbar><span class="ore-catalog-label">目录显示</span>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""非 Minecraft 游戏的版本记录：从各游戏官方 Wiki / 更新日志抓取并归一化。
+"""游戏版本记录：从各游戏官方 Wiki / 更新日志抓取并归一化。
 
 数据源（2026-10-30 确认）：
 
@@ -35,7 +35,7 @@ from pathlib import Path
 import requests
 
 BASE = Path(__file__).resolve().parent.parent
-DATA = BASE / "data" / "source-snapshots" / "non-minecraft"
+DATA = BASE / "data" / "source-snapshots" / "games"
 CACHE = BASE / "data" / "source-cache" / "game_wiki"
 OUT = DATA / "game_history.json"
 

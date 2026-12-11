@@ -1,10 +1,8 @@
-# 非 Minecraft 游戏版本库
+# 游戏版本库
 
 > **公共归档（2026-12-12）**：本仓库已停止部署与更新，仅保留公开源码、目录数据和构建记录供查阅。
 
-统一的星露谷物语、Terraria 与 Rusted Warfare 版本元数据目录。
-
-Minecraft 已单独维护在私有的 `minecraft-site` 项目，本仓库**明确不包含 Minecraft 数据、代码、页面或构建产物**。
+统一的星露谷物语、Terraria 与 Rusted Warfare 版本元数据目录，提供来源、版本记录、下载入口和可复现的网站构建。
 
 本仓库只发布：
 
@@ -20,8 +18,8 @@ Minecraft 已单独维护在私有的 `minecraft-site` 项目，本仓库**明�
 ```text
 schema/game-version-library.schema.json  JSON Schema Draft 2020-12
 
-data/catalog.json                        非 Minecraft 规范化目录
-data/source-snapshots/non-minecraft/     脱敏后的审计快照
+data/catalog.json                        游戏版本库规范化目录
+data/source-snapshots/games/             脱敏后的审计快照
 docs/                                    MkDocs 页面源码与 Ore 风格公开主题
 overrides/main.html                      独立站点模板
 
@@ -32,8 +30,10 @@ scripts/collect_stardew.py                星露谷来源采集器
 scripts/sanitize_snapshots.py             删除提取码和临时签名
 scripts/validate_catalog.py               Schema + 语义校验
 scripts/render_markdown.py                规范目录 → Markdown 页面
-mkdocs.yml                                 可复现站点配置
-.github/workflows/validate.yml            GitHub Actions 校验
+requirements.txt                             直接依赖版本
+requirements.lock.txt                        完整构建依赖锁定
+mkdocs.yml                                   可复现站点配置
+.github/workflows/validate.yml               GitHub Actions 校验
 ```
 
 ## 支持的游戏标识
@@ -45,27 +45,27 @@ rusted-warfare
 ```
 
 
-## 快速开始
+## 构建网站
+
+唯一推荐的构建入口会创建或复用 `.venv`、安装锁定依赖、清洗快照、生成目录、渲染 Markdown、执行 Schema/语义校验、运行测试，并用 `mkdocs --strict --clean` 生成完整网站到 `site/`：
 
 ```bash
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-python3 scripts/sanitize_snapshots.py
-python3 scripts/build_catalog.py
-python3 scripts/render_markdown.py
-python3 scripts/validate_catalog.py
-python3 -m unittest discover -s tests -v
-.venv/bin/mkdocs build --strict
+bash scripts/build_site.sh
 ```
 
-规范化目录写入 `data/catalog.json`。相同输入快照生成相同记录身份；`generated_at` 使用输入快照时间上界，`last_verified_at` 使用目录内最早验证时间。`mkdocs build --strict` 构建完整独立站点到 `site/`，包含 Ore 风格应用栏、导航抽屉、搜索、页面大纲、卡片/列表视图、明暗主题和响应式页面布局。部署到子路径时用 `SITE_URL` 设置规范 URL。
+构建不依赖外部 API 或线上站点；所有目录快照、页面模板、CSS、JavaScript、导航和图标都在仓库中。相同提交、相同 Python 版本和相同锁定依赖会生成相同的 `site/` 文件树。需要自定义规范 URL 时设置 `SITE_URL`：
+
+```bash
+SITE_URL=https://example.invalid/ bash scripts/build_site.sh
+```
 
 本地预览：
 
 ```bash
 .venv/bin/mkdocs serve
 ```
+
+规范化目录写入 `data/catalog.json`。`site/` 是构建产物，不提交到 Git；构建完成后可直接部署该目录，得到与仓库归档版本一致的 Ore 风格应用栏、导航抽屉、搜索、页面大纲、卡片/列表视图、明暗主题和响应式页面布局。
 
 ## 数据模型
 
@@ -107,7 +107,7 @@ Pull request 和 `main` 分支会执行：
 3. 来源 ID、记录 ID、入口 ID 唯一性检查；
 4. 日期一致性检查；
 5. 凭据样式 URL 检查；
-6. 三个非 Minecraft 游戏 ID 的覆盖检查。
+6. 支持的三个游戏 ID 覆盖检查。
 
 ## 许可
 

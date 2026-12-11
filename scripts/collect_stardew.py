@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data/source-snapshots/non-minecraft/stardew.json"
+OUT = ROOT / "data/source-snapshots/games/stardew.json"
 CACHE = ROOT / "data/source-cache/stardew/versions.json"
 URL = "https://data.stardewvalley.spectrollay.com/repository/database/versions.json"
 UA = "game-version-library-stardew/1.0 (+https://github.com/WolfeOvO/game-version-library)"

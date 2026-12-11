@@ -3,8 +3,7 @@
 These JSON files are the audited inputs used by `scripts/build_catalog.py`.
 They are public metadata snapshots, not package archives.
 
-The snapshot set is deliberately non-Minecraft: Stardew Valley, Terraria and
-Rusted Warfare only. Minecraft is maintained in a separate private project.
+The snapshot set contains the public metadata used for the supported Stardew Valley, Terraria and Rusted Warfare datasets.
 
 Before committing, `scripts/sanitize_snapshots.py` removes:
 

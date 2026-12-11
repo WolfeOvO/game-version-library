@@ -1,5 +1,5 @@
 {
-  "catalog_id": "non-minecraft-game-version-library",
+  "catalog_id": "game-version-library",
   "datasets": [
     {
       "dataset_id": "rusted-warfare-android",
@@ -10842,10 +10842,10 @@
     "redistribution": "link-only"
   },
   "provenance": {
-    "notes": "Minecraft is intentionally excluded from this public repository.",
+    "notes": "The catalog is generated from the audited source snapshots committed in this repository.",
     "pipeline": {
-      "name": "non-minecraft-game-version-library-builder",
-      "version": "1.0.0"
+      "name": "game-version-library-builder",
+      "version": "1.1.0"
     },
     "sources": [
       {

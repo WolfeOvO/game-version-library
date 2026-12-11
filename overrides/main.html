@@ -1,4 +1,4 @@
-{# Standalone Ore-style shell for the public non-Minecraft catalog. #}
+{# Standalone Ore-style shell for the public game catalog. #}
 {% extends "base.html" %}
 {% macro render_nav(nodes, current_path='') -%}
   {%- for item in nodes -%}
@@ -82,7 +82,7 @@
 {% endblock %}
 
 {% block config %}
-<script id="__config" type="application/json">{"base":{{ base_url | tojson }},"site":"non-minecraft-game-version-library"}</script>
+<script id="__config" type="application/json">{"base":{{ base_url | tojson }},"site":"game-version-library"}</script>
 {% endblock %}
 
 {% block scripts %}

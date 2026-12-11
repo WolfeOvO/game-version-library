@@ -1,4 +1,4 @@
-/* Public non-Minecraft site shell. Keeps the Ore palette without private production files. */
+/* Public game catalog shell. Keeps the Ore palette without private production files. */
 :root{--ore-bg:#48494a;--ore-panel:#313233;--ore-deep:#1e1e1f;--ore-green:#3c8527;--ore-light:#a0e081;--ore-gray:#d0d1d4;color-scheme:dark}
 body{background:var(--ore-bg);color:#fff}
 .md-header,.md-tabs{background:var(--ore-panel);border-bottom:2px solid var(--ore-deep)}

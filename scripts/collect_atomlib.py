@@ -17,7 +17,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data/source-snapshots/non-minecraft/atomlib.json"
+OUT = ROOT / "data/source-snapshots/games/atomlib.json"
 CACHE = ROOT / "data/cache/atomlib"
 API = "https://res.nullatom.com/api/fetch"
 SITE = "https://res.nullatom.com"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the normalized non-Minecraft catalog as portable Markdown pages."""
+"""Render the normalized catalog as portable Markdown pages."""
 from __future__ import annotations
 
 import html
@@ -100,7 +100,7 @@ def render_home(catalog: dict) -> str:
     return "\n".join([
         "# 游戏版本库",
         "",
-        "开源发行版仅包含星露谷物语、泰拉瑞亚与铁锈战争；Minecraft 数据和私有部署源码不在本仓库中。",
+        "汇总三个游戏的数据、版本记录、来源和入口；构建所需文件都随仓库提供。",
         "",
         '<div class="ore-catalog" data-ore-catalog data-catalog-view="cards">',
         '<div class="ore-catalog-toolbar" data-catalog-toolbar><span class="ore-catalog-label">目录显示</span>',
@@ -143,7 +143,7 @@ def main() -> int:
         for version in dataset.get("entries") or []:
             search_index.append({"title": f"{LABELS.get(dataset['game_id'], dataset['game_id'])} {version['version']}", "location": route})
     (OUT / "index.md").write_text(render_home(catalog), encoding="utf-8")
-    search_index.append({"title": "非 Minecraft 游戏版本库", "location": ""})
+    search_index.append({"title": "游戏版本库", "location": ""})
     (OUT / "search").mkdir(parents=True, exist_ok=True)
     (OUT / "search/ore-index.json").write_text(json.dumps(search_index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"rendered datasets={len(datasets)} search_records={len(search_index)} into {OUT}")

@@ -1,6 +1,6 @@
 # Security Policy
 
-The public scope is non-Minecraft game libraries only. Do not submit Minecraft source or snapshots here.
+The public catalog contains version metadata and source snapshots for the three supported game datasets. Keep contributions within that catalog and its reproducible website build.
 
 Do not submit:
 

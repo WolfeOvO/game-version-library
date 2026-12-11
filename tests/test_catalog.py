@@ -48,14 +48,13 @@ class CatalogContractTests(unittest.TestCase):
 
         walk(self.catalog)
 
-    def test_public_catalog_has_no_minecraft_dataset(self):
-        self.assertNotIn("minecraft", {dataset["game_id"] for dataset in self.catalog["datasets"]})
-        self.assertFalse((ROOT / "data/source-snapshots/minecraft").exists())
-        site_config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8").lower()
-        self.assertNotIn("minecraft", site_config)
+    def test_catalog_has_supported_games(self):
+        games = {dataset["game_id"] for dataset in self.catalog["datasets"]}
+        self.assertEqual({"stardew-valley", "terraria", "rusted-warfare"}, games)
+        self.assertTrue((ROOT / "data/source-snapshots/games").is_dir())
 
     def test_official_history_snapshots_are_all_in_catalog(self):
-        history = json.loads((ROOT / "data/source-snapshots/non-minecraft/game_history.json").read_text(encoding="utf-8"))
+        history = json.loads((ROOT / "data/source-snapshots/games/game_history.json").read_text(encoding="utf-8"))
         datasets = {item["dataset_id"]: item for item in self.catalog["datasets"]}
         pairs = (
             ("terraria-desktop", "terraria", "desktop"),

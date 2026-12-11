@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Build the public non-Minecraft catalog from audited source snapshots.
-
-Minecraft is intentionally outside this repository. The public scope is the
-three non-Minecraft game libraries: Stardew Valley, Terraria and Rusted Warfare.
-"""
+"""Build the public catalog from audited source snapshots."""
 from __future__ import annotations
 
 import hashlib
@@ -14,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-SNAP = ROOT / "data" / "source-snapshots" / "non-minecraft"
+SNAP = ROOT / "data" / "source-snapshots" / "games"
 OUT = ROOT / "data" / "catalog.json"
 NOW_FALLBACK = "1970-01-01T00:00:00Z"
 
@@ -238,7 +234,7 @@ def build_stardew(registry: SourceRegistry) -> list[dict]:
     return [android_dataset, pc_dataset]
 
 
-def build_non_minecraft(registry: SourceRegistry) -> list[dict]:
+def build_games(registry: SourceRegistry) -> list[dict]:
     atom = read_json(SNAP / "atomlib.json")
     history = read_json(SNAP / "game_history.json")
     verified = iso(atom.get("generated"))
@@ -281,19 +277,19 @@ def build_non_minecraft(registry: SourceRegistry) -> list[dict]:
 
 def build() -> dict:
     registry = SourceRegistry()
-    datasets = build_stardew(registry) + build_non_minecraft(registry)
+    datasets = build_stardew(registry) + build_games(registry)
     times = [dataset["last_verified_at"] for dataset in datasets for _ in [0]] + [entry["last_verified_at"] for dataset in datasets for entry in dataset["entries"]]
     generated_at = max(times or [NOW_FALLBACK])
     catalog = {
         "schema_version": "1.0.0",
-        "catalog_id": "non-minecraft-game-version-library",
+        "catalog_id": "game-version-library",
         "generated_at": generated_at,
         "last_verified_at": min(times or [generated_at]),
         "license": license_block(),
         "provenance": {
-            "pipeline": {"name": "non-minecraft-game-version-library-builder", "version": "1.0.0"},
+            "pipeline": {"name": "game-version-library-builder", "version": "1.1.0"},
             "sources": sorted(registry.items.values(), key=lambda value: value["source_id"]),
-            "notes": "Minecraft is intentionally excluded from this public repository.",
+            "notes": "The catalog is generated from the audited source snapshots committed in this repository.",
         },
         "datasets": sorted(datasets, key=lambda value: value["dataset_id"]),
     }
