@@ -1,5 +1,7 @@
 # 非 Minecraft 游戏版本库
 
+> **公共归档（2026-12-12）**：本仓库已停止部署与更新，仅保留公开源码、目录数据和构建记录供查阅。
+
 统一的星露谷物语、Terraria 与 Rusted Warfare 版本元数据目录。
 
 Minecraft 已单独维护在私有的 `minecraft-site` 项目，本仓库**明确不包含 Minecraft 数据、代码、页面或构建产物**。
